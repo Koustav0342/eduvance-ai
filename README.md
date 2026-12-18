@@ -1,146 +1,108 @@
-<div align="center">
+# বর্ধমানের পুজো পরিক্রমা ২০২৬ — Bardhaman Durga Puja Parikrama 2026
 
-# EDUVANCE AI
-
-### *The Intelligence Layer for Your Entire Academic World.*
-
-[![Live Deployment](https://img.shields.io/badge/Live_App-eduvance--web.onrender.com-635BFF?style=for-the-badge&logo=render&logoColor=white)](https://eduvance-web.onrender.com)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI_0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](backend/app/main.py)
-[![React 18](https://img.shields.io/badge/Frontend-React_18_%2B_TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black)](frontend/src/App.tsx)
-[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL_%2F_SQLite-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](render.yaml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-35C98B?style=for-the-badge)](LICENSE)
-
-**[Launch Live Website → https://eduvance-web.onrender.com](https://eduvance-web.onrender.com)**  
-**[GitHub Repository → https://github.com/Koustav0342/eduvance-ai](https://github.com/Koustav0342/eduvance-ai)**
-
-</div>
+> **"শহরের অলিগলি, আলোর মেলা, ঢাকের তালে মায়ের আগমনী।"**  
+> A full-stack Bengali-first (with English toggle) digital festival guide, pandal discovery platform, smart road-route planner, GIS map, food & cafe directory, tourist sightseeing guide, 2026 Panjika calendar, and verification-backed admin CMS for **Bardhaman (Burdwan), Purba Bardhaman, West Bengal**.
 
 ---
 
-## Overview
+## Live Deployment & Links
 
-**EDUVANCE AI** is a universal, institution-independent Academic Intelligence & Research Platform. Built with a multi-agent FastAPI backend and an Obsidian Dark / Editorial Light React + TypeScript interface, it helps learners across **any country, education level, institution, term structure (Semester / Trimester / Annual / Credit), and discipline** turn raw syllabi, question papers, and notes into an adaptive preparation and research system.
-
-> **Live Website:** [https://eduvance-web.onrender.com](https://eduvance-web.onrender.com)  
-> *(Note: Free-tier Render containers may take ~30–50 seconds to wake up on the very first cold request.)*
-
----
-
-## Core Platform Modules
-
-| Module | Capabilities | Key File(s) |
-|---|---|---|
-| **Academic Command Center** | Asymmetric overview connecting Today's Study Timeline, Course Mastery & Attendance charts, AI Priority Queue, Exam Horizon, Workload Balance, and Orchestrator Telemetry | [DashboardPage.tsx](frontend/src/pages/DashboardPage.tsx) |
-| **Universal Academic Setup** | Institution-agnostic onboarding & profile calibration (`country`, `education_level`, `institution_type`, `university`, `programme`, `department`, `term_system`, `marking_scheme`, `academic_language`) | [OnboardingPage.tsx](frontend/src/pages/OnboardingPage.tsx), [user.py](backend/app/models/user.py) |
-| **Universal PYQ Intelligence Studio** | Upload PDFs, scanned PDFs, DOCX, JPG/PNG, or TXT papers; OCR fallback; subquestion segmentation; Bloom taxonomy; exact vs. TF-IDF semantic repetition clustering; provisional topic discovery; manual correction; CSV/JSON report exports | [PyqPage.tsx](frontend/src/pages/PyqPage.tsx), [pyq_engine.py](backend/app/services/pyq_engine.py) |
-| **Exam Notes & Prep Studio** | Multi-year batch PYQ gap analysis + structured 12-section exam notes with derivations, solved numericals, optional rubric formatting (`2M/5M/7M`), and single-section regeneration | [ExamPrepPage.tsx](frontend/src/pages/ExamPrepPage.tsx), [exam_prep_engine.py](backend/app/services/exam_prep_engine.py) |
-| **Source-Grounded RAG AI Tutor** | SSE-streamed tutor grounded in user-uploaded lecture material with page citations, multi-turn history, flashcards, MCQs, and multilingual options (English / Bengali / Bilingual) | [TutorPage.tsx](frontend/src/pages/TutorPage.tsx), [rag_tutor.py](backend/app/services/rag_tutor.py) |
-| **Study Planner & 48h Exam Rescue** | Google OR-Tools CP-SAT constraint optimization respecting study capacity (85% active / 15% buffer), missed-session recovery proposals, and emergency P1/P2/P3 two-night exam triage | [PlannerPage.tsx](frontend/src/pages/PlannerPage.tsx), [planner_engine.py](backend/app/services/planner_engine.py) |
-| **16-Agent Central Orchestrator** | Intent routing across 16 specialized agents with typed Pydantic schemas, audit logs (`agent_executions`, `agent_step_logs`), and human approval gates before schedule changes | [AgentCenterPage.tsx](frontend/src/pages/AgentCenterPage.tsx), [orchestrator.py](backend/app/agents/orchestrator.py) |
-| **Scholarly Research & Knowledge Graph** | Live OpenAlex, arXiv, and Crossref literature discovery with abstract-bounded analysis, NetworkX prerequisite DAG explorer, and Research-to-Implementation tracking | [ResearchPage.tsx](frontend/src/pages/ResearchPage.tsx), [KnowledgeGraphPage.tsx](frontend/src/pages/KnowledgeGraphPage.tsx) |
-| **Digital Twin, Cognitive Memory & ML Lab** | Counterfactual schedule simulation, Bayesian Knowledge Tracing + SM-2 spaced repetition, KMeans/PCA study-pattern clustering, and reproducible scikit-learn experiment benchmarks | [DigitalTwinPage.tsx](frontend/src/pages/DigitalTwinPage.tsx), [MlLabPage.tsx](frontend/src/pages/MlLabPage.tsx) |
-| **Focus Studio & Relaxing Music** | Pomodoro / Deep Work timer with user-controlled Web Audio relaxing music (`Midnight Lo-Fi Ambient Pads`, `Deep Obsidian Harmony`, `Soft Rain & Wind Chimes`, `Calm Ocean Waves`, `Night Breeze`, `Brown Noise`) and persistent topbar playback | [FocusPage.tsx](frontend/src/pages/FocusPage.tsx), [relaxingAudio.ts](frontend/src/lib/relaxingAudio.ts) |
-| **Attendance, Assignments & Wellbeing** | Deterministic attendance threshold simulator, assignment deadline conflict detection, non-clinical Academic Pressure Radar, JSON export, and permanent account deletion | [AttendancePage.tsx](frontend/src/pages/AttendancePage.tsx), [SettingsPage.tsx](frontend/src/pages/SettingsPage.tsx) |
+- **Live Website (Hosted on Render):** [https://eduvance-web.onrender.com](https://eduvance-web.onrender.com)
+- **Local Web App (Next.js):** `http://localhost:3000`
+- **Local API Server (FastAPI + Swagger Docs):** `http://127.0.0.1:8000` • `http://127.0.0.1:8000/docs`
 
 ---
 
-## System Architecture
+## Core Features
 
-```mermaid
-flowchart TD
-    UI["React 18 + TypeScript UI (Obsidian Dark / Editorial Light)"] -->|REST + JWT + SSE + WebSocket| API["FastAPI Backend"]
-    API --> ORCH["Central Multi-Agent Orchestrator (16 Typed Agents)"]
-    ORCH --> PYQ["Universal PYQ Engine: PyMuPDF + pdfplumber + Tesseract OCR + TF-IDF"]
-    ORCH --> PLAN["OR-Tools CP-SAT Planner & 48h Rescue"]
-    ORCH --> RAG["Chunked RAG Tutor & 12-Section Notes Engine"]
-    ORCH --> SCI["NetworkX Graph + BKT/SM-2 + Digital Twin + Scikit-Learn Lab"]
-    ORCH --> RES["OpenAlex / arXiv / Crossref Discovery"]
-    API --> DB[("PostgreSQL (Render) / SQLite (Local) + Alembic")]
-    API --> STOR[("Local / Persistent Disk / S3 Storage")]
+| Module | Route | Highlights |
+| :--- | :--- | :--- |
+| **Editorial Homepage** | `/` | Luxury Sharodotsav collector-edition parchment & royal velvet theme, rotating Alpona mandala, live DB metrics, interactive **1433 BS Bengali Calendar**, curated circuit modals, unified temples/travel spotlight, Sitabhog/Mihidana showcase, 16-quote Sharadiya carousel, and continuous Dhak audio player. |
+| **Top 30 Bardhaman Pandals** | `/pandals`, `/pandals/[slug]` | 30 distinct Bardhaman-town committees with OpenStreetMap Nominatim locality coordinates, road distances from Burdwan Railway Station (`BWN`), verification badges, and honest fallbacks for unverified 2026 themes/photos. |
+| **Smart GPS Short-Route Studio** | `/routes` | Choose starting point via **GPS**, **Click Anywhere on Map**, or Bardhaman presets; browse **Pujo Pandals** and **Tour Places/Temples** separately sorted by distance; optimize shortest road sequences across 5 modes, insert food breaks, print timelines, or launch multi-stop **Google Maps** navigation. |
+| **Full Bardhaman GIS Map** | `/map` | GPS & map-click origin picker, separated nearby Pandals & Tour Places checklists with one-click shortest-route calculation, complete 30-pandal parikrama overlay, toggleable layers for **24 Food/Cafe/Sweet spots (`🍽`)** and **13 Temples & Travel Places (`🏛`)**, with Google Maps JS & Leaflet OpenStreetMap parity. |
+| **Food, Cafes & Sweets** | `/food` | Verified Bardhaman sweet shops (GI-tagged **Sitabhog & Mihidana** since 1904 — Ganesh, Bhairab, Deshbandhu, Soudamini, Radhaballav), famous cafes (Gol Table, Cafellery, 7th Heaven, Just Baked, Dui Prithibi, Bakechapters), biryani, and street food with one-click `"Add Food Stop"` route integration. |
+| **Temples, Thakur Baris & Travel** | `/tourist-places` | Unified directory with filter tabs grouping **7 Historic Temples & Thakur Baris** (Sarbamangala Mata Bari, 108 Shiva Temples, Rajbari Lakshminarayan Jiu, Radhaballav & Shyam Sundar, Kankaleshwari, Kamalakanta Kalibari, Bardhamaneshwar) and **6 Sightseeing Places** (Curzon Gate, Krishnasayar Eco Park, Ramnabagan, Golapbag, Science Centre, Sher Afghan Tomb). |
+| **2026 Puja Schedule** | `/schedule` | Verified Bisuddha Siddhanta Panjika 2026 (1433 BS) dates & tithi timings from Mahalaya (Oct 10) through Vijaya Dashami (Oct 21), including Sandhi Puja (`10:28 AM – 11:16 AM IST`). |
+| **Gallery & Cultural Stories** | `/gallery`, `/stories` | CC-licensed Wikimedia Commons photography with attribution & lightbox, plus cited essays on Bardhaman's royal and barowari Puja heritage. |
+| **Travel Guide & Search** | `/travel-guide`, Global Search | Burdwan Junction arrival/toto/walking guidance and instant Bengali + English autocomplete search across pandals, localities, themes, and food. |
+| **Continuous Dhak Audio Player** | Floating (`শুনুন পুজোর সুর`) | Persistent loop playback across navigation with Wikimedia Commons CC-licensed Dhak/Shankha recordings and multi-layered Web Audio API Dhak+Kansor synthesis fallback. |
+| **Admin Verification CMS** | `/admin` | Protected by PBKDF2-SHA256 + HMAC-signed sessions; full CRUD for pandals, restaurants, quotes, verification statuses (`verified`, `partially_verified`, `unverified`, `archived`), audit logs, and direct image uploads. |
+
+---
+
+## Architecture & Tech Stack
+
 ```
-
-### Multi-Year PYQ Weighted Priority Formula
-Historical topic rankings are computed transparently rather than treated as black-box exam predictions:
-
-$$\text{Priority} = 100 \times \left(w_f \cdot \hat{f} + w_r \cdot r + w_m \cdot \hat{m} + w_c \cdot c + w_g \cdot (1 - \text{mastery})\right)$$
-
-Every analytics view clearly displays sample size (papers analysed, years covered), matched vs. unclassified counts, extraction confidence, and states explicitly that historical frequency never guarantees future examination questions.
-
----
-
-## Design & Integrity Guarantees
-
-- **Zero Institutional Lock-In:** No hardcoded university, country, semester, or branch assumptions for registered accounts; an isolated Sample Engineering Workspace is available separately on Sign In.
-- **Honest LLM Fallback:** When `LLM_PROVIDER=none` or no API keys are provided, deterministic pipelines and source-grounded extractive RAG operate reliably without fabricating AI responses.
-- **Non-Clinical Wellbeing:** Workload balance check-ins provide scheduling suggestions only—never clinical mental health diagnoses—with opt-in consent and instant deletion controls.
-- **Security & Isolation:** Per-user authorization checks, magic-byte + extension upload validation, prompt-injection sanitization, full JSON portability (`/api/auth/export`), and permanent deletion (`/api/auth/account`).
-
----
-
-## Tech Stack
-
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, React Three Fiber (`Three.js` with static SVG/reduced-motion fallback), Recharts, Lucide Icons, Vitest
-- **Backend:** Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic, `psycopg[binary]`
-- **ML & Document Processing:** Scikit-learn, NumPy, Pandas, SciPy, OR-Tools, NetworkX, PyMuPDF (`fitz`), pdfplumber, Pillow, `pytesseract`
-- **Deployment:** Docker (`backend/Dockerfile` with `tesseract-ocr`), `docker-compose.yml`, Render Blueprint (`render.yaml`)
+bardhaman-durga-puja-parikrama/
+├── frontend/          # Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Leaflet
+├── backend/           # FastAPI (Python 3.14), SQLAlchemy 2.x, Alembic Migrations (23 tables), Pydantic v2
+├── data/              # Researched JSON datasets (pandals, restaurants, routes, schedules, tourist_places, stories, sources)
+├── docs/              # API reference (docs/API.md) & Deployment guide (docs/DEPLOYMENT.md)
+├── scripts/           # Local Windows launcher (scripts/start_local.ps1)
+├── render.yaml        # Render Free Tier Blueprint (API + Web + PostgreSQL)
+└── .env.example       # Environment variable template
+```
 
 ---
 
 ## Local Development Setup
 
-### 1. Backend (`127.0.0.1:8012`)
+### 1. Backend (FastAPI + SQLite / PostgreSQL)
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate  |  Linux/macOS: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 alembic upgrade head
-uvicorn app.main:app --host 127.0.0.1 --port 8012
+python -m app.database.seed
+uvicorn app.main:app --reload --port 8000
+```
+Run backend tests:
+```bash
+pytest -v
 ```
 
-### 2. Frontend (`127.0.0.1:5173`)
+### 2. Frontend (Next.js)
 ```bash
 cd frontend
 npm install
-# PowerShell:
-$env:API_PROXY_TARGET="http://127.0.0.1:8012"; npm run dev -- --port 5173 --host 127.0.0.1
-# Linux / macOS:
-# API_PROXY_TARGET=http://127.0.0.1:8012 npm run dev -- --port 5173 --host 127.0.0.1
+npm run dev
 ```
+Open `http://localhost:3000`.
+
+> **Quick Start (Windows):** Run `scripts\start_local.ps1` after setup to launch both `http://127.0.0.1:8000` and `http://localhost:3000`.
 
 ---
 
-## Render Deployment (`render.yaml`)
+## Environment Configuration (`.env.example`)
 
-This repository includes a ready-to-run **Render Blueprint** ([render.yaml](render.yaml)) provisioning:
-1. **`eduvance-postgres`** — Managed PostgreSQL database
-2. **`eduvance-api`** — Docker FastAPI Web Service (`alembic upgrade head` + `uvicorn` + `tesseract-ocr`)
-3. **`eduvance-web`** — Vite Static Site (`npm ci && npm run build`) wired automatically to `eduvance-api` via `VITE_API_HOST`
-
-See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for optional LLM API keys (`GEMINI_API_KEY` / `OPENAI_API_KEY`) and persistent storage configuration.
+- `DATABASE_URL` — Defaults locally to SQLite; automatically receives Render PostgreSQL connection string in production.
+- `AUTH_SECRET`, `ADMIN_DEFAULT_USERNAME`, `ADMIN_DEFAULT_PASSWORD` — Admin authentication settings.
+- `GOOGLE_MAPS_API_KEY`, `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `GOOGLE_DIRECTIONS_API_KEY`, `GOOGLE_PLACES_API_KEY` — Optional Google Maps Platform keys. When omitted, the app transparently runs interactive OpenStreetMap + Leaflet GIS and OSRM road routing.
 
 ---
 
-## Automated Verification
+## Render Deployment (`render.yaml`) & Git Upload
 
-| Suite | Command | Latest Verified Result |
-|---|---|---|
-| **Backend (`pytest`)** | `cd backend && pytest -v` | **14 passed**, 0 failed |
-| **Frontend Build (`tsc` + `vite`)** | `cd frontend && npm run build` | Passed cleanly |
-| **Frontend Tests (`vitest`)** | `cd frontend && npm test` | **4 passed**, 0 failed |
-
----
-
-## Documentation Index
-
-- [PROJECT_STATUS.md](PROJECT_STATUS.md) · [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)
-- [DESIGN_AUDIT.md](DESIGN_AUDIT.md) · [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) · [FRONTEND_IMPLEMENTATION.md](FRONTEND_IMPLEMENTATION.md)
-- [TEST_REPORT.md](TEST_REPORT.md) · [VISUAL_QA_REPORT.md](VISUAL_QA_REPORT.md)
-- [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) · [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/RESEARCH_METHODOLOGY.md](docs/RESEARCH_METHODOLOGY.md) · [docs/PRIVACY.md](docs/PRIVACY.md)
+1. Initialize or link your GitHub repository and push the `main` branch:
+   ```bash
+   git remote add origin https://github.com/<your-username>/<your-repo>.git
+   git push -u origin main
+   ```
+2. In the [Render Dashboard](https://dashboard.render.com/), click **New → Blueprint** and select your GitHub repository.
+3. Render automatically creates and connects:
+   - `bardhaman-puja-db` (PostgreSQL Free Tier)
+   - `bardhaman-puja-api` (FastAPI Python service — runs `pip install -r requirements.txt && alembic upgrade head && python -m app.database.seed`)
+   - `bardhaman-puja-web` (Next.js frontend — `NEXT_PUBLIC_API_URL` is auto-wired to `bardhaman-puja-api`)
+4. *(Optional)* In Render Environment Variables, add `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` (on `bardhaman-puja-web`) and `GOOGLE_MAPS_API_KEY` / `GOOGLE_DIRECTIONS_API_KEY` (on `bardhaman-puja-api`) to switch on Google Maps JS API & Directions API.
+5. Sign in at `/admin` and open **Account Security** to set your personal owner username & password.
 
 ---
 
-## License
+## License & Attribution
 
-Released under the [MIT License](LICENSE).
+- Source code licensed under the [MIT License](LICENSE).
+- Geographic data & road routing powered by OpenStreetMap / Nominatim / OSRM and Google Maps Platform.
+- Cultural media & audio sourced from Wikimedia Commons under Creative Commons (`CC BY` / `CC BY-SA`) licenses with full attribution.

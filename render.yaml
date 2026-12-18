@@ -1,66 +1,55 @@
-# EDUVANCE AI — Render Blueprint Specification
-# Deploy backend (Docker + PostgreSQL) and frontend (Static Site).
-# Works out of the box on Render's Free plan.
-# For persistent local uploads across container restarts on paid Starter+, uncomment the `disk:` block
-# and set plan: starter and LOCAL_STORAGE_DIR: /var/data/eduvance (or configure S3/Cloudflare R2).
-
-databases:
-  - name: eduvance-postgres
-    databaseName: eduvance
-    user: eduvance_user
-    plan: free
-
 services:
   - type: web
-    name: eduvance-api
-    runtime: docker
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
+    name: bardhaman-puja-api
+    runtime: python
     plan: free
-    healthCheckPath: /health
-    # disk:
-    #   name: eduvance-uploads
-    #   mountPath: /var/data/eduvance
-    #   sizeGB: 5
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && alembic upgrade head && python -m app.database.seed
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
     envVars:
-      - key: APP_ENV
-        value: production
-      - key: SECRET_KEY
-        generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: eduvance-postgres
+          name: bardhaman-puja-db
           property: connectionString
-      - key: STORAGE_PROVIDER
-        value: local
-      - key: LOCAL_STORAGE_DIR
-        value: /tmp/eduvance_uploads
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ADMIN_DEFAULT_USERNAME
+        value: admin
+      - key: ADMIN_DEFAULT_PASSWORD
+        generateValue: true
+      - key: GOOGLE_MAPS_API_KEY
+        value: ""
+      - key: GOOGLE_PLACES_API_KEY
+        value: ""
+      - key: GOOGLE_DIRECTIONS_API_KEY
+        value: ""
       - key: CORS_ORIGINS
-        value: https://eduvance-web.onrender.com
-      - key: CORS_ORIGIN_REGEX
-        value: ^https://.*\.onrender\.com$
-      - key: LLM_PROVIDER
-        value: none
-      - key: GEMINI_API_KEY
-        sync: false
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: LLM_MODEL
-        value: gemini-2.5-flash
+        value: "*"
+      - key: ENVIRONMENT
+        value: production
 
   - type: web
-    name: eduvance-web
-    runtime: static
+    name: bardhaman-puja-web
+    runtime: node
+    plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npm run start
+    healthCheckPath: /
     envVars:
-      - key: VITE_API_HOST
+      - key: NEXT_PUBLIC_API_URL
         fromService:
           type: web
-          name: eduvance-api
+          name: bardhaman-puja-api
           property: host
+      - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+        value: ""
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: bardhaman-puja-db
+    plan: free
+    databaseName: bardhaman_puja_2026
+    user: bardhaman_admin
